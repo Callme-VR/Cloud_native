@@ -1,6 +1,7 @@
 # Cloud-Native AI Coding Harness
 
 An enterprise-grade, cloud-native autonomous coding agent harness designed to orchestrate 100+ isolated cloud sandboxes, execute closed-loop ReAct reasoning cycles, persist relational state to **Neon Serverless PostgreSQL**, archive patch diffs to **Neon S3 Object Storage**, and stream live telemetry to a **Next.js Real-Time Control Plane**.
+<img width="1917" height="1022" alt="Screenshot 2026-12-02 154947" src="https://github.com/user-attachments/assets/8c775635-fdd8-419c-a042-2f11c8b94333" />
 
 ---
 
