@@ -220,8 +220,11 @@ def _execute_agent_background(
 
     except Exception as e:
         error_msg = str(e)
-        if "CreateFile" in error_msg or "docker" in error_msg.lower():
+        lower_err = error_msg.lower()
+        if "createfile" in lower_err or "docker daemon is not running" in lower_err or "connectionrefused" in lower_err:
             error_msg = "Docker daemon is offline. Please launch Docker Desktop to execute sandbox tasks."
+        elif "404" in error_msg and ("no such image" in lower_err or "not found" in lower_err):
+            error_msg = "Sandbox image 'cloud-native-sandbox:latest' not found. Build it with: docker build -t cloud-native-sandbox:latest Backend"
         console.print(f"[bold red]Background run {run_id} failed: {error_msg}[/bold red]")
         async def _record_failure():
             async with AsyncSessionLocal() as session:
